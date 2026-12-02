@@ -4,11 +4,16 @@ on:
   push:
     branches:
       - dev
-      - juli-2026
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# LET OP (2 dec 2026): de publieke GitHub Pages-site /Intake-Rapportage-Tool/juli-2026/ is BEWUST
+# BEVROREN (oud ontwerp, gedeeld om te testen). De private repo branch juli-2026 blijft up-to-date,
+# de norm-job pusht er nog naartoe, maar publicatie loopt nu via de Netlify-demo
+# (https://intake-b129b8a7.netlify.app). Zet de deploy-juli-2026 job NIET aan zonder expliciet akkoord
+# van Annika: dan overschrijft hij de publieke tool met de demo-versie.
 
 jobs:
   deploy-dev:
@@ -35,8 +40,11 @@ jobs:
           publish_dir: ./dist
           keep_files: true
 
+  # BEVROREN: publieke juli-2026 site wordt niet langer bijgewerkt (zie comment hierboven).
+  # De job blijft als opzet bestaan maar kan nooit per ongeluk draaien (juli-2026 staat niet meer
+  # in de push-trigger én de job is geforceerd false). Desnoods heroverweeg via workflow_dispatch.
   deploy-juli-2026:
-    if: github.ref == 'refs/heads/juli-2026'
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
